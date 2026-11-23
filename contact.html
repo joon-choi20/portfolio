@@ -5,36 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact – Junseo Choi</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="data/site.js"></script>
+  <script src="tune.js" defer></script>
 </head>
 
 <body class="contact-page">
-
-  <!-- Header -->
   <header class="site-header">
-    <h1 class="title">Junseo Choi</h1>
+    <h1 class="title"><a href="index.html">Junseo Choi</a></h1>
     <nav class="nav">
       <a href="index.html">Work</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
   </header>
 
-  <!-- Contact Content -->
   <main class="contact-container">
     <p class="contact-intro">
       Feel free to reach out for collaborations, projects, or conversations.
     </p>
-
-    <a class="contact-mail" href="mailto:your@email.com">
-      your@email.com
-    </a>
-
-    <div class="contact-links">
-      <a href="#" target="_blank">Instagram</a>
-      <a href="#" target="_blank">LinkedIn</a>
-      <a href="#" target="_blank">Behance</a>
-    </div>
+    <a class="contact-mail" id="mail" href="#"></a>
+    <div class="contact-links" id="links"></div>
   </main>
 
+  <script>
+    var m = document.getElementById('mail');
+    m.href = 'mailto:' + SITE.email; m.textContent = SITE.email;
+    document.getElementById('links').innerHTML = SITE.links.map(function (l) {
+      return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+    }).join('');
+  </script>
 </body>
 </html>

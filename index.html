@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Junseo Choi | Portfolio</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="tune.js" defer></script>
 </head>
 <body>
   <div class="main-page">
     <header class="site-header">
-      <h1 class="title">Junseo Choi</h1>
+      <h1 class="title"><a href="index.html">Junseo Choi</a></h1>
       <nav class="nav">
+        <a href="index.html" aria-current="page">Work</a>
         <a href="about.html">About</a>
-        <a href="#contact">Contact</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </header>
 
@@ -21,52 +24,12 @@
       <p class="subtitle">Based on Seoul, South Korea</p>
     </div>
 
-    <div class="grid">
-      <a href="projects/twin/" class="card">
-        <div class="image-wrapper">
-          <img src="assets/project1.jpg" alt="Project 1" />
-          <div class="overlay-text">
-            <h2>Twin</h2>
-            <p>Wall-mounted power strip for visual minimalists</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="projects/bloom/" class="card">
-        <div class="image-wrapper">
-          <img src="assets/project2.jpg" alt="Project 2" />
-          <div class="overlay-text">
-            <h2>Bloom</h2>
-            <p>A Cat tower that grows with Cat</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="projects/pre/" class="card">
-        <div class="image-wrapper">
-          <img src="assets/project3.jpg" alt="Project 3" />
-          <div class="overlay-text">
-            <h2>Preseter</h2>
-            <p>Real-time interface for photography editing</p>
-          </div>
-        </div>
-      </a>
-
-      <a href="projects/ur2/" class="card">
-        <div class="image-wrapper">
-          <img src="assets/project4.jpg" alt="Project 4" />
-          <div class="overlay-text">
-            <h2>UR</h2>
-            <p>Upcycling & Recycling Plastic brand strategy</p>
-          </div>
-        </div>
-      </a>
-    </div>
+    <main id="works" class="works"></main>
 
     <footer class="site-footer">
       <p>&copy; 2025 Junseo Choi. All rights reserved.</p>
     </footer>
   </div>
+  <script src="js/works.js"></script>
 </body>
 </html>
-
