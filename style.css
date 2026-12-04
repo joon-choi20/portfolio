@@ -181,9 +181,9 @@ img[role=button]{cursor:zoom-in}
 
 /* Contact sheet and facing plate share a baseline across the spread. */
 @media (min-width: 960px) {
-  .works-page:not(.text-index-mode) .works-workspace { grid-template-columns: minmax(300px, 34fr) minmax(0, 66fr); }
+  .works-page:not(.text-index-mode) .works-workspace { grid-template-columns: clamp(180px, 18vw, 270px) minmax(0, 1fr); }
   .project-rail { padding: 24px clamp(18px, 2vw, 36px); }
-  .project-index-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px 12px; max-width: none; align-items: start; }
+  .project-index-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: none; align-items: start; }
   .project-index-card { padding: 0; gap: 8px; }
   .project-index-card { align-content: start; }
   .project-index-thumb { aspect-ratio: 4 / 3; background: #f4f4f4; outline: none; }
