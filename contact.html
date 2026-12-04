@@ -3,36 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact – Junseo Choi</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="data/site.js"></script>
-  <script src="tune.js" defer></script>
+  <meta http-equiv="refresh" content="0; url=about.html#contact" />
+  <title>Contact — Joonseo Choi</title>
+  <script>window.location.replace('about.html#contact');</script>
 </head>
-
-<body class="contact-page">
-  <header class="site-header">
-    <h1 class="title"><a href="index.html">Junseo Choi</a></h1>
-    <nav class="nav">
-      <a href="index.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
-    </nav>
-  </header>
-
-  <main class="contact-container">
-    <p class="contact-intro">
-      Feel free to reach out for collaborations, projects, or conversations.
-    </p>
-    <a class="contact-mail" id="mail" href="#"></a>
-    <div class="contact-links" id="links"></div>
-  </main>
-
-  <script>
-    var m = document.getElementById('mail');
-    m.href = 'mailto:' + SITE.email; m.textContent = SITE.email;
-    document.getElementById('links').innerHTML = SITE.links.map(function (l) {
-      return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
-    }).join('');
-  </script>
-</body>
+<body><p>Contact has moved to <a href="about.html#contact">CV & Contact</a>.</p></body>
 </html>

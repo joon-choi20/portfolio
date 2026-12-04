@@ -1,24 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About – Junseo Choi</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>CV — Joonseo Choi</title>
+  <meta name="description" content="Industrial and product design portfolio of Joonseo Choi.">
+  <link rel="stylesheet" href="style.css">
   <script src="data/site.js"></script>
   <script src="tune.js" defer></script>
 </head>
-<body class="about-page">
-  <header class="site-header">
-    <h1 class="title"><a href="index.html">Junseo Choi</a></h1>
-    <nav class="nav">
-      <a href="index.html">Work</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main id="about" class="about-container"></main>
+<body class="workspace-page cv-page" data-active-pane="cv">
+  <header class="site-header"><div class="site-header-inner"><a class="site-name" href="index.html">Joonseo Choi</a><nav class="nav" aria-label="Main navigation"><a href="index.html">Works</a><a href="about.html" aria-current="page">CV</a></nav></div></header>
+  <main class="workspace cv-workspace" aria-label="CV"><section id="about" class="cv-container" aria-label="Curriculum vitae"></section></main>
   <script src="js/about.js"></script>
+  <script src="js/interactions.js"></script>
 </body>
 </html>
