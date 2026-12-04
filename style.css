@@ -1,3 +1,6 @@
+@font-face { font-family: Satoshi; src: url("assets/fonts/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Satoshi; src: url("assets/fonts/Satoshi-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Satoshi; src: url("assets/fonts/Satoshi-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 /* Quiet, image-first portfolio. Native scroll, consistent image geometry. */
 :root{
   --bg:#fff;--fg:#111;--muted:#6f6f6f;--line:#e6e6e6;--soft:#f4f4f4;
@@ -9,16 +12,16 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg);color:var(--fg);scroll-padding-top:calc(var(--header-height) + 14px)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:13px/1.5 Satoshi, "Helvetica Neue", Helvetica, Arial, sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{color:#aaa;cursor:default}
 a:focus-visible,button:focus-visible,[role=button]:focus-visible,[tabindex="0"]:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
-h1,h2,p,figure{margin:0}h1,h2{font-weight:500;line-height:1.25;letter-spacing:-.025em}
+h1,h2,p,figure{margin:0}h1,h2{font-weight:500;line-height:1.25;letter-spacing: normal}
 img{display:block;max-width:100%;height:auto;border:0}
 .site-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .site-header-inner{min-height:var(--header-height);padding:0 var(--page-x);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.site-name{font-size:var(--title-size);font-weight:500;letter-spacing:-.025em;white-space:nowrap}
+.site-name{font-size:var(--title-size);font-weight:500;letter-spacing: normal;white-space:nowrap}
 .nav{display:flex;gap:24px;align-items:center;font-size:var(--nav-size)}
 .nav a{color:var(--muted);padding:6px 0}.nav a[aria-current],.nav a:hover{color:var(--fg)}
 .nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -150,14 +153,14 @@ img[role=button]{cursor:zoom-in}
 
 /* Editorial layout: a quiet text index beside a single photographic plate. */
 .site-header { border: 0; }
-.site-header-inner { padding-inline: clamp(20px, 3vw, 56px); min-height: 68px; }
-.site-name { font-size: 19px; letter-spacing: -.055em; }
+.site-header-inner { padding-inline: var(--outer-gutter); min-height: 68px; }
+.site-name { font-size: 19px; letter-spacing: normal; }
 .nav { gap: 20px; }
 .work-image, .detail-image { background: white; }
 .work-caption { align-items: baseline; padding-top: 18px; }
-.work-caption h2 { font-size: clamp(21px, 2vw, 32px); letter-spacing: -.05em; }
+.work-caption h2 { font-size: clamp(21px, 2vw, 32px); letter-spacing: normal; }
 .cv-container { margin-inline: auto; padding-block: clamp(48px, 9vh, 112px); }
-.cv-intro h1, .detail-intro h1 { font-size: clamp(32px, 3.6vw, 60px); letter-spacing: -.06em; }
+.cv-intro h1, .detail-intro h1 { font-size: clamp(32px, 3.6vw, 60px); letter-spacing: normal; }
 .cv-bio, .detail-summary { max-width: 44ch; }
 .cv-details { gap: 36px; }
 @media (min-width: 960px) {
@@ -165,7 +168,7 @@ img[role=button]{cursor:zoom-in}
   .project-rail, .detail-info { border: 0; padding: 5vh 0 3vh 3vw; }
   .project-index-grid { gap: 0; }
   .project-index-card { padding: 7px 0; }
-  .project-index-title { font-size: clamp(16px, 1.5vw, 24px); letter-spacing: -.045em; }
+  .project-index-title { font-size: clamp(16px, 1.5vw, 24px); letter-spacing: normal; }
   .project-index-card[aria-current] .project-index-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .work-card { padding: 3vh 3vw 3vh 2vw; }
   .work-caption { grid-template-columns: auto 1fr auto; }
@@ -182,13 +185,13 @@ img[role=button]{cursor:zoom-in}
 /* Contact sheet and facing plate share a baseline across the spread. */
 @media (min-width: 960px) {
   .works-page:not(.text-index-mode) .works-workspace { grid-template-columns: clamp(180px, 18vw, 270px) minmax(0, 1fr); }
-  .project-rail { padding: 24px clamp(18px, 2vw, 36px); }
+  .project-rail { padding: 24px var(--outer-gutter); }
   .project-index-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: none; align-items: start; }
   .project-index-card { padding: 0; gap: 8px; }
   .project-index-card { align-content: start; }
   .project-index-thumb { aspect-ratio: 4 / 3; background: #f4f4f4; outline: none; }
   .project-index-thumb img { object-fit: cover; }
-  .project-index-title { font-size: 13px; letter-spacing: -.015em; }
+  .project-index-title { font-size: 13px; letter-spacing: normal; }
   .work-card { padding: 24px 2vw; }
   .work-caption { border-top: 1px solid var(--line); padding-top: 10px; }
   .work-caption h2 { font-size: 21px; }
@@ -198,4 +201,14 @@ img[role=button]{cursor:zoom-in}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .project-index-thumb img { transition: transform 240ms ease-out; }
   .project-index-card:is(:hover,:focus-visible) img { transform: scale(1.035); }
+}
+
+:root { --outer-gutter: clamp(20px, 2vw, 36px); }
+#project-index, .project-index-grid { padding-inline: 0; }
+.work-image { aspect-ratio: auto; }
+.work-image img { position: static; width: 100%; height: auto; }
+@media (min-width: 960px) {
+  .work-card { height: auto; min-height: 100cqh; align-content: start; }
+  .work-card-link { grid-template-rows: auto auto; }
+  .work-scroll { scroll-snap-type: y proximity; }
 }
