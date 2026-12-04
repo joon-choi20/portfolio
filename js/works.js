@@ -35,7 +35,15 @@
       next.alt = '';
       try {
         await next.decode();
-        tile.replaceChildren(next);
+        if (document.hidden || reduced.matches) return;
+        const previous = tile.firstElementChild;
+        tile.append(next);
+        const fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 900,
+          easing: 'ease-in-out'
+        });
+        await fade.finished;
+        previous.remove();
       } catch {} finally { loading = false; }
     }, 10000 + i * 1000);
     tile.addEventListener('click', event => {
