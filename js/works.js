@@ -37,7 +37,7 @@
         await next.decode();
         tile.replaceChildren(next);
       } catch {} finally { loading = false; }
-    }, 4800 + i * 650);
+    }, 10000 + i * 1000);
     tile.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
