@@ -77,6 +77,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
     window.addEventListener('scroll',schedule,{capture:true,passive:true});window.addEventListener('resize',schedule);
     document.addEventListener('load',schedule,true);document.addEventListener('click',schedule,true);
+    window.addEventListener('portfolio:cursor-refresh',schedule);
     document.addEventListener('keydown',e=>{if(e.key==='Tab')hide();});
     fine.addEventListener('change',hide);forced.addEventListener('change',hide);
   }

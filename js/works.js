@@ -74,6 +74,77 @@
     });
   });
 
+  const intro = document.querySelector('.studio-intro');
+  const reel = intro.querySelector('.studio-reel');
+  const track = reel.querySelector('.studio-reel-track');
+  let firstX;
+  let targetX;
+  let reelFrame;
+  let preparingReel = false;
+  let reelReady = false;
+
+  function positionReel() {
+    reelFrame = undefined;
+    if (targetX === undefined) return;
+    const bounds = intro.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (targetX - bounds.left) / bounds.width));
+    const distance = track.scrollWidth - reel.clientWidth;
+    track.style.transform = `translate3d(${-progress * distance}px, 0, 0)`;
+    intro.classList.add('is-previewing');
+  }
+
+  function scheduleReel() {
+    if (reelReady && targetX !== undefined && reelFrame === undefined) {
+      reelFrame = requestAnimationFrame(positionReel);
+    }
+  }
+
+  async function prepareReel() {
+    if (preparingReel || !desktopPointer.matches || reduced.matches) return;
+    preparingReel = true;
+    const covers = cards.map(card => {
+      const cover = new Image();
+      cover.alt = '';
+      cover.src = card.querySelector('.studio-thumb img').src;
+      return cover;
+    });
+    const results = await Promise.allSettled(covers.map(cover => cover.decode()));
+    track.append(...covers.filter((_, index) => results[index].status === 'fulfilled'));
+    reelReady = track.childElementCount > 1;
+    scheduleReel();
+  }
+
+  function resetReel() {
+    firstX = undefined;
+    targetX = undefined;
+    intro.classList.remove('is-previewing');
+  }
+
+  if (scrollY <= 24 && (!location.hash || location.hash === '#top')) {
+    window.addEventListener('load', prepareReel, { once: true });
+  }
+  intro.addEventListener('pointermove', event => {
+    if (!desktopPointer.matches || reduced.matches || event.pointerType !== 'mouse' || event.buttons || scrollY > 24) return;
+    firstX ??= event.clientX;
+    if (targetX === undefined && Math.abs(event.clientX - firstX) < 12) return;
+    targetX = event.clientX;
+    if (!preparingReel) prepareReel();
+    scheduleReel();
+  }, { passive: true });
+  intro.addEventListener('pointerleave', resetReel);
+  window.addEventListener('scroll', () => { if (scrollY > 24 && firstX !== undefined) resetReel(); }, { passive: true });
+  window.addEventListener('resize', scheduleReel);
+  window.addEventListener('blur', resetReel);
+  window.addEventListener('pagehide', resetReel);
+  desktopPointer.addEventListener('change', resetReel);
+  reduced.addEventListener('change', resetReel);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' || event.key === 'Tab') resetReel(); });
+  reel.addEventListener('transitionend', event => {
+    if (event.propertyName === 'transform' || event.propertyName === 'opacity') {
+      window.dispatchEvent(new Event('portfolio:cursor-refresh'));
+    }
+  });
+
   function dismiss() {
     if (restoreFocus) return;
     restoreFocus = true;
