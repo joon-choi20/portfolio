@@ -55,9 +55,14 @@
       frame=0;if(!inside||!fine.matches||forced.matches){hide();return;}
       const el=document.elementFromPoint(x,y);
       if (!el || el.closest('input, textarea, [contenteditable=true], select')) { conceal(); return; }
-      const rgb=pixel(el),brightness=(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255;
+      const headerLink = el.closest('.site-header a');
+      const backdrop = headerLink
+        ? document.elementsFromPoint(x, y).find(node => !node.closest('.site-header')) ?? el
+        : el;
+      const rgb = pixel(backdrop);
+      const brightness = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
       cursor.style.color = brightness <= .5 ? '#fff' : '#000';
-      cursor.classList.toggle('is-orbiting', Boolean(el.closest('.site-header a')));
+      cursor.classList.toggle('is-orbiting', Boolean(headerLink));
       cursor.classList.add('is-visible');document.documentElement.classList.add('has-custom-cursor');
     }
     function schedule(){if(inside&&!frame)frame=requestAnimationFrame(paint);}
