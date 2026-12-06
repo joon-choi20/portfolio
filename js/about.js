@@ -6,7 +6,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const email=(s.email||'').trim();
   const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&!/^(your@email\.com|hello@yourdomain\.com)$/i.test(email);
-  const social=(Array.isArray(s.links)?s.links:[]).filter(l=>Array.isArray(l)&&/^https?:\/\//i.test(l[1]||'')&&!/#$/.test(l[1]||'')).map(l=>`<a href="${esc(l[1])}" rel="noopener noreferrer" target="_blank">${esc(l[0])} ↗</a>`).join('');
+  const social=(Array.isArray(s.links)?s.links:[]).filter(l=>Array.isArray(l)&&/^https?:\/\//i.test(l[1]||'')&&!/#$/.test(l[1]||'')).map(l=>`<a href="${esc(l[1])}" rel="noopener noreferrer" target="_blank">${esc(l[0])}</a>`).join('');
   const contact=(valid?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:'')+social;
   const bio=Array.isArray(a.bio)?a.bio.join(' '):(a.bio||'');
   const sections=(Array.isArray(a.sections)?a.sections:[]).filter(c=>Array.isArray(c.rows)&&c.rows.length).map(c=>`<section class="cv-section"><h2>${esc(c.title)}</h2><div>${c.rows.map(row=>`<p class="cv-row">${row[0]?`<span>${esc(row[0])}</span>`:''}${esc(row[1])}</p>`).join('')}</div></section>`).join('');

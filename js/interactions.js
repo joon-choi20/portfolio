@@ -7,11 +7,15 @@
   function initCursor(){
     const fine=matchMedia('(any-pointer: fine)');
     const forced=matchMedia('(forced-colors: active)');
-    const cursor=document.createElement('div');cursor.className='cursor-dot';cursor.setAttribute('aria-hidden','true');document.body.appendChild(cursor);
+    const cursor = document.createElement('div');
+    cursor.className = 'cursor-dot';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = '<svg class="cursor-orbit" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="13" stroke="currentColor" stroke-width="1" stroke-dasharray="27 13.84" stroke-linecap="round"/></svg>';
+    document.body.appendChild(cursor);
     const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     let x=0,y=0,inside=false,frame=0,failed=new WeakMap();
-    // Brightness threshold is applied to actual image pixels, not mix-blend-mode.
+    // Measure the composited background and the image pixel under the pointer.
     function background(el){
       let layers=[];
       for(let node=el;node;node=node.parentElement){
@@ -39,23 +43,32 @@
         const d=ctx.getImageData(0,0,1,1).data,a=d[3]/255;return bg.map((b,i)=>d[i]*a+b*(1-a));
       }catch(e){failed.set(el,el.currentSrc);canvas.width=1;return bg;}
     }
-    function hide(){inside=false;cursor.classList.remove('is-visible');document.documentElement.classList.remove('has-custom-cursor');}
+    function conceal() {
+      cursor.classList.remove('is-visible', 'is-orbiting');
+      document.documentElement.classList.remove('has-custom-cursor');
+    }
+    function hide() {
+      inside = false;
+      conceal();
+    }
     function paint(){
       frame=0;if(!inside||!fine.matches||forced.matches){hide();return;}
       const el=document.elementFromPoint(x,y);
-      if(!el||el.closest('input,textarea,[contenteditable=true],select')){cursor.classList.remove('is-visible');document.documentElement.classList.remove('has-custom-cursor');return;}
+      if (!el || el.closest('input, textarea, [contenteditable=true], select')) { conceal(); return; }
       const rgb=pixel(el),brightness=(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255;
-      cursor.style.backgroundColor=brightness<=.5?'#fff':'#000';
+      cursor.style.color = brightness <= .5 ? '#fff' : '#000';
+      cursor.classList.toggle('is-orbiting', Boolean(el.closest('.site-header a')));
       cursor.classList.add('is-visible');document.documentElement.classList.add('has-custom-cursor');
     }
     function schedule(){if(inside&&!frame)frame=requestAnimationFrame(paint);}
     function move(e){
       if(e.pointerType==='touch'||!fine.matches||forced.matches){hide();return;}
       x=e.clientX;y=e.clientY;inside=true;
-      cursor.style.transform=`translate3d(${x-5}px,${y-5}px,0)`;schedule();
+      cursor.style.transform=`translate3d(${x}px,${y}px,0)`;schedule();
     }
     document.addEventListener('pointermove',move,{passive:true});
     document.documentElement.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);
+    window.addEventListener('pageswap', hide);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
     window.addEventListener('scroll',schedule,{capture:true,passive:true});window.addEventListener('resize',schedule);
     document.addEventListener('load',schedule,true);document.addEventListener('click',schedule,true);
@@ -178,7 +191,7 @@
   }
 
   initCursor();
-  if(document.querySelector(gallerySelector)||document.getElementById('sides-grid')){
+  if(document.querySelector(gallerySelector)||document.querySelector('#project-details, #sides-grid')){
     prepareGalleryImages();
     window.addEventListener('portfolio:layout',prepareGalleryImages);
     initLightbox();
