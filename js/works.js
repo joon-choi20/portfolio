@@ -103,25 +103,65 @@
   const reel = intro.querySelector('.studio-reel');
   const track = reel.querySelector('.studio-reel-track');
   let firstX;
-  let targetX;
+  let pointerX;
+  let openingX;
+  let targetScroll;
   let reelFrame;
+  let lastFrame;
   let preparingReel = false;
   let reelReady = false;
 
-  function positionReel() {
+  function limitScroll(value) {
+    return Math.max(0, Math.min(value, reel.scrollWidth - reel.clientWidth));
+  }
+
+  function stopReelMotion() {
+    if (reelFrame !== undefined) cancelAnimationFrame(reelFrame);
     reelFrame = undefined;
-    if (targetX === undefined) return;
-    const bounds = intro.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (targetX - bounds.left) / bounds.width));
-    const distance = track.scrollWidth - reel.clientWidth;
-    track.style.transform = `translate3d(${-progress * distance}px, 0, 0)`;
-    intro.classList.add('is-previewing');
+    lastFrame = undefined;
+    targetScroll = undefined;
+  }
+
+  function positionReel(now) {
+    reelFrame = undefined;
+    if (openingX !== undefined) {
+      // Pick the starting image before the strip fades in. Later movement is relative.
+      const bounds = intro.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (openingX - bounds.left) / bounds.width));
+      reel.scrollLeft = progress * (reel.scrollWidth - reel.clientWidth);
+      openingX = undefined;
+      intro.classList.add('is-previewing');
+      return;
+    }
+    if (targetScroll === undefined) return;
+
+    targetScroll = limitScroll(targetScroll);
+    const remaining = targetScroll - reel.scrollLeft;
+    const elapsed = Math.min(32, lastFrame === undefined ? 16 : now - lastFrame);
+    lastFrame = now;
+    const step = Math.max(1, Math.round(elapsed * .7));
+    if (Math.abs(remaining) <= step) {
+      reel.scrollLeft = targetScroll;
+      stopReelMotion();
+    } else {
+      reel.scrollLeft += Math.sign(remaining) * step;
+      scheduleReel();
+    }
   }
 
   function scheduleReel() {
-    if (reelReady && targetX !== undefined && reelFrame === undefined) {
+    if (reelReady && (openingX !== undefined || targetScroll !== undefined) && reelFrame === undefined) {
       reelFrame = requestAnimationFrame(positionReel);
     }
+  }
+
+  function advanceReel(delta, maxPending) {
+    if (!delta) return;
+    const pending = (targetScroll ?? reel.scrollLeft) - reel.scrollLeft;
+    const next = (Math.sign(pending) === Math.sign(delta) ? pending : 0) + delta;
+    const distance = Math.max(-maxPending, Math.min(maxPending, next));
+    targetScroll = limitScroll(reel.scrollLeft + distance);
+    scheduleReel();
   }
 
   const siteRoot = new URL('.', document.baseURI);
@@ -220,7 +260,9 @@
 
   function resetReel() {
     firstX = undefined;
-    targetX = undefined;
+    pointerX = undefined;
+    openingX = undefined;
+    stopReelMotion();
     intro.classList.remove('is-previewing');
   }
 
@@ -229,17 +271,30 @@
   }
   intro.addEventListener('pointermove', event => {
     if (!desktopPointer.matches || reduced.matches || event.pointerType !== 'mouse' || event.buttons || scrollY > 24) return;
-    firstX ??= event.clientX;
-    if (targetX === undefined && Math.abs(event.clientX - firstX) < 12) return;
-    targetX = event.clientX;
-    if (!preparingReel) prepareReel();
-    scheduleReel();
+    if (!intro.classList.contains('is-previewing')) {
+      firstX ??= event.clientX;
+      if (openingX === undefined && Math.abs(event.clientX - firstX) < 12) return;
+      openingX = event.clientX;
+      pointerX = event.clientX;
+      if (!preparingReel) prepareReel();
+      scheduleReel();
+      return;
+    }
+    advanceReel((event.clientX - (pointerX ?? event.clientX)) * 1.2, 240);
+    pointerX = event.clientX;
   }, { passive: true });
+  reel.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || !event.cancelable) return;
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (!horizontal && !event.shiftKey) return;
+    const delta = horizontal ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? reel.clientWidth : 1;
+    advanceReel(delta * unit, 420);
+  }, { passive: false });
   reel.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.target.closest('a')) return;
-    if (reelFrame !== undefined) cancelAnimationFrame(reelFrame);
-    reelFrame = undefined;
-    track.style.transform = getComputedStyle(track).transform;
+    if (event.button === 0) stopReelMotion();
   });
   intro.addEventListener('pointerleave', resetReel);
   window.addEventListener('scroll', () => { if (scrollY > 24 && firstX !== undefined) resetReel(); }, { passive: true });
@@ -250,7 +305,7 @@
   reduced.addEventListener('change', resetReel);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' || event.key === 'Tab') resetReel(); });
   reel.addEventListener('transitionend', event => {
-    if (event.propertyName === 'transform' || event.propertyName === 'opacity') {
+    if (event.propertyName === 'opacity') {
       window.dispatchEvent(new Event('portfolio:cursor-refresh'));
     }
   });
@@ -288,8 +343,8 @@
   let guided = false;
   let glideUntil = 0;
   window.addEventListener('wheel', event => {
-    if (!desktopPointer.matches || reduced.matches || event.ctrlKey || event.metaKey ||
-        !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    if (event.defaultPrevented || !desktopPointer.matches || reduced.matches || event.ctrlKey ||
+        event.metaKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     if (performance.now() < glideUntil) {
       if (event.deltaY > 0) event.preventDefault();
       else {
