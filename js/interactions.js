@@ -44,7 +44,7 @@
       }catch(e){failed.set(el,el.currentSrc);canvas.width=1;return bg;}
     }
     function conceal() {
-      cursor.classList.remove('is-visible', 'is-orbiting');
+      cursor.classList.remove('is-visible', 'is-orbiting', 'is-zooming');
       document.documentElement.classList.remove('has-custom-cursor');
     }
     function hide() {
@@ -63,6 +63,7 @@
       const brightness = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
       cursor.style.color = brightness <= .5 ? '#fff' : '#000';
       cursor.classList.toggle('is-orbiting', Boolean(headerLink));
+      cursor.classList.toggle('is-zooming', el.matches(gallerySelector));
       cursor.classList.add('is-visible');document.documentElement.classList.add('has-custom-cursor');
     }
     function schedule(){if(inside&&!frame)frame=requestAnimationFrame(paint);}
@@ -185,10 +186,12 @@
     });
 
     var touchStart = null;
-    overlay.querySelector('.lightbox-stage').addEventListener('touchstart', function (event) {
-      if (event.touches.length === 1) touchStart = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+    var stage = overlay.querySelector('.lightbox-stage');
+    stage.addEventListener('touchstart', function (event) {
+      touchStart = event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null;
     }, { passive: true });
-    overlay.querySelector('.lightbox-stage').addEventListener('touchend', function (event) {
+    stage.addEventListener('touchcancel', function () { touchStart = null; });
+    stage.addEventListener('touchend', function (event) {
       if (touchStart === null || !event.changedTouches.length) return;
       var delta = event.changedTouches[0].clientX - touchStart.x;
       if (Math.abs(delta) > 48 && Math.abs(delta)>Math.abs(event.changedTouches[0].clientY-touchStart.y)) show(current + (delta < 0 ? 1 : -1));

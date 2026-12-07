@@ -102,7 +102,7 @@
   const intro = document.querySelector('.studio-intro');
   const reel = intro.querySelector('.studio-reel');
   const track = reel.querySelector('.studio-reel-track');
-  let firstX;
+  let gestureStart;
   let targetX;
   let reelFrame;
   let preparingReel = false;
@@ -219,7 +219,7 @@
   }
 
   function resetReel() {
-    firstX = undefined;
+    gestureStart = undefined;
     targetX = undefined;
     intro.classList.remove('is-previewing');
   }
@@ -229,8 +229,16 @@
   }
   intro.addEventListener('pointermove', event => {
     if (!desktopPointer.matches || reduced.matches || event.pointerType !== 'mouse' || event.buttons || scrollY > 24) return;
-    firstX ??= event.clientX;
-    if (targetX === undefined && Math.abs(event.clientX - firstX) < 12) return;
+    if (targetX === undefined) {
+      gestureStart ??= { x: event.clientX, y: event.clientY };
+      const horizontal = Math.abs(event.clientX - gestureStart.x);
+      const vertical = Math.abs(event.clientY - gestureStart.y);
+      if (vertical >= 20 && vertical >= horizontal) {
+        gestureStart = { x: event.clientX, y: event.clientY };
+        return;
+      }
+      if (horizontal < 24 || horizontal <= vertical) return;
+    }
     targetX = event.clientX;
     if (!preparingReel) prepareReel();
     scheduleReel();
@@ -242,7 +250,7 @@
     track.style.transform = getComputedStyle(track).transform;
   });
   intro.addEventListener('pointerleave', resetReel);
-  window.addEventListener('scroll', () => { if (scrollY > 24 && firstX !== undefined) resetReel(); }, { passive: true });
+  window.addEventListener('scroll', () => { if (scrollY > 24 && gestureStart !== undefined) resetReel(); }, { passive: true });
   window.addEventListener('resize', scheduleReel);
   window.addEventListener('blur', resetReel);
   window.addEventListener('pagehide', resetReel);
