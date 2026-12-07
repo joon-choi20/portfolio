@@ -126,6 +126,7 @@
 
   const siteRoot = new URL('.', document.baseURI);
   const previews = window.REEL_IMAGES || {};
+  const reelImageLimit = 18;
   const pick = items => items[Math.floor(Math.random() * items.length)];
 
   async function readImage(image, base) {
@@ -169,7 +170,7 @@
       ...Array.from(projectGallery, image => readImage(image, base))
     ]);
     const images = [...new Map(sources.filter(Boolean).map(image => [image.source, image])).values()];
-    return { card, images, pending: [...images] };
+    return { card, pending: images };
   }
 
   function addSlide(card, picture) {
@@ -190,28 +191,22 @@
   function interleave(groups) {
     let remaining = groups.reduce((count, group) => count + group.pending.length, 0);
     let previous;
-    while (remaining) {
-      const other = groups.filter(group => group !== previous);
-      const available = other.filter(group => group.pending.length);
+    for (let shown = 0; shown < reelImageLimit && remaining; shown += 1) {
+      const available = groups.filter(group => group !== previous && group.pending.length);
+      if (!available.length) break;
       // Reserve the next turn for the largest group when it would otherwise have too few gaps.
       const next = available.find(group => group.pending.length > remaining / 2) || pick(available);
-      if (next) {
-        const [picture] = next.pending.splice(Math.floor(Math.random() * next.pending.length), 1);
-        addSlide(next.card, picture);
-        remaining -= 1;
-        previous = next;
-      } else {
-        // If a future project outweighs all others, reuse a different project's image as a separator.
-        previous = pick(other);
-        addSlide(previous.card, pick(previous.images));
-      }
+      const [picture] = next.pending.splice(Math.floor(Math.random() * next.pending.length), 1);
+      addSlide(next.card, picture);
+      remaining -= 1;
+      previous = next;
     }
   }
 
   async function prepareReel() {
     if (preparingReel || !desktopPointer.matches || reduced.matches) return;
     preparingReel = true;
-    const groups = (await Promise.all(cards.map(projectImages))).filter(group => group.images.length);
+    const groups = (await Promise.all(cards.map(projectImages))).filter(group => group.pending.length);
     if (groups.length < 2) return;
     interleave(groups);
     reelReady = true;
