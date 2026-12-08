@@ -10,6 +10,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected;
   let restoreFocus = false;
+  let panelOpening;
 
   const pathFor = href => new URL(href, document.baseURI).pathname.replace(/\/(?:index\.html)?$/, '');
   const existingCards = new Map([...grid.querySelectorAll('a.studio-card')].map(card => [pathFor(card.href), card]));
@@ -58,6 +59,7 @@
     const next = cards.find(card => galleryFor(card) && location.hash === '#' + card.dataset.id);
     if (selected === next) return;
 
+    panelOpening?.cancel();
     const previous = selected;
     selected = next;
     previous?.setAttribute('aria-expanded', 'false');
@@ -82,7 +84,14 @@
     story.replaceChildren(template.content.cloneNode(true));
     window.dispatchEvent(new Event('portfolio:layout'));
     close.focus({ preventScroll: true });
-    panel.scrollIntoView({ behavior: instant || reduced.matches ? 'instant' : 'smooth' });
+    const animate = !instant && !reduced.matches;
+    panel.scrollIntoView({ behavior: animate ? 'smooth' : 'instant' });
+    if (animate) {
+      panelOpening = panel.animate([
+        { gridTemplateRows: 'minmax(0, 0fr)', opacity: .4 },
+        { gridTemplateRows: 'minmax(0, 1fr)', opacity: 1 }
+      ], { duration: 320, easing: getComputedStyle(panel).getPropertyValue('--studio-ease').trim() });
+    }
   }
 
   cards.forEach(card => {
@@ -250,7 +259,10 @@
   window.addEventListener('blur', resetReel);
   window.addEventListener('pagehide', resetReel);
   desktopPointer.addEventListener('change', resetReel);
-  reduced.addEventListener('change', resetReel);
+  reduced.addEventListener('change', () => {
+    resetReel();
+    if (reduced.matches) panelOpening?.cancel();
+  });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' || event.key === 'Tab') resetReel(); });
   reel.addEventListener('transitionend', event => {
     if (event.propertyName === 'transform' || event.propertyName === 'opacity') {
