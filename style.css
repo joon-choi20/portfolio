@@ -412,7 +412,6 @@ img[role=button]{cursor:zoom-in}
 }
 .reading-content {
   display: grid;
-  min-width: 0;
   gap: 24px;
   padding: 20px 0 16px;
   border-top: 1px solid var(--line);
@@ -422,32 +421,6 @@ img[role=button]{cursor:zoom-in}
 .reading-actions :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
 .story h1 { font-size: clamp(32px,3.4vw,48px); font-weight: 400; letter-spacing: -.045em; }
 .story .detail-summary { margin: 20px 0 26px; max-width: 62ch; }
-.reading .story { min-width: 0; }
-.reading-gallery-controls { display: flex; justify-content: flex-end; gap: 4px; }
-.reading-gallery-controls button, .reading-gallery-end button { min-width: 44px; min-height: 44px; }
-.reading-gallery-controls button { font-size: 20px; }
-.reading-gallery-end button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-.reading .reading-gallery {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--works-gap);
-  padding-block-end: 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-.reading-gallery > .story-figure { flex: 0 0 min(84%, clamp(260px, 50vw, 640px)); scroll-snap-align: start; }
-.reading-gallery .image-note { margin-top: 8px; font-size: var(--meta-size); }
-.reading-gallery-end {
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  flex: 0 0 clamp(96px, 12vw, 144px);
-  border-inline-start: 1px solid #d7d7d7;
-  scroll-snap-align: end;
-}
 
 @media (max-width: 700px) {
   :root { --header-height:60px; --title-size:18px; --nav-size:15px; }
