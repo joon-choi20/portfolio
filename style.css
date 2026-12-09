@@ -111,22 +111,22 @@ img{display:block;max-width:100%;height:auto;border:0}
   .side-item{display:grid;background:var(--soft)}
   .side-caption{position:static;max-width:none;padding:6px 10px 9px;background:none}
 }
-/* CV: typography only, with genuine configured information. */
+/* About: biography and career details aligned across the centre rule. */
 .cv-container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: clamp(44px, 6vw, 86px) clamp(20px, 7.15vw, 102px) 88px;
-  font-size: clamp(12px, .84vw, 14px);
-  line-height: 1.35;
+  padding: clamp(14px, .98vw, 28px) clamp(20px, 7.15vw, 102px) 88px;
+  font-size: clamp(1rem, 1.16vw, 1.125rem);
+  line-height: 1.45;
 }
 .cv-intro { padding-inline-end: clamp(24px, 6vw, 100px); }
 .cv-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cv-bio { max-width: 500px; letter-spacing: -.008em; }
-.cv-bio p + p { margin-block-start: 1.35em; }
+.cv-bio { max-width: 500px; }
+.cv-bio p + p { margin-block-start: 1em; }
 .cv-details {
   display: grid;
   align-content: start;
-  gap: clamp(32px, 4.13vw, 59px);
+  gap: clamp(28px, 2.52vw, 40px);
   min-block-size: clamp(420px, 38.65vw, 552px);
   padding-inline-start: clamp(24px, 3.64vw, 52px);
   border-inline-start: 1px solid #c8c8c8;
@@ -134,22 +134,20 @@ img{display:block;max-width:100%;height:auto;border:0}
 .cv-details #contact:empty { display: none; }
 .cv-section {
   display: grid;
-  grid-template-columns: clamp(72px, 6.16vw, 88px) minmax(0, 1fr);
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
   align-items: baseline;
   column-gap: clamp(12px, 1.2vw, 17px);
 }
 .cv-section h2 { font-size: inherit; font-weight: 400; line-height: inherit; }
 .cv-row { white-space: pre-line; }
 .cv-row span { display: block; }
-.cv-row + .cv-row { margin-block-start: 24px; }
+.cv-row + .cv-row { margin-block-start: 20px; }
 .cv-links { display: grid; gap: 6px; overflow-wrap: anywhere; }
 .cv-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 760px) {
-  .cv-container { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 56px; font-size: 14px; line-height: 1.5; }
+@media (max-width: 800px) {
+  .cv-container { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 56px; }
   .cv-intro { padding-inline-end: 0; }
-  .cv-bio { letter-spacing: normal; }
   .cv-details { min-block-size: 0; padding: 28px 0 0; border-inline-start: 0; border-block-start: 1px solid #c8c8c8; }
-  .cv-section { grid-template-columns: 82px minmax(0, 1fr); }
 }
 /* Project details: aligned original-ratio rows, separate information rail. */
 .detail-info,.detail-viewer{min-width:0;min-height:0;padding:var(--page-x)}
