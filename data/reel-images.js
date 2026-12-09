@@ -38,4 +38,11 @@ window.REEL_IMAGES = {
   "projects/ur2/assets/Instagram post - 11.jpg": ["assets/reel/ur2-11.webp", 1620, 2025],
   "projects/ur2/assets/Instagram post - 12.jpg": ["assets/reel/ur2-12.webp", 1620, 2025],
   "projects/ur2/assets/Instagram post - 13.jpg": ["assets/reel/ur2-13.webp", 1620, 2025],
+  "projects/ur2/assets/collection-overview.webp": ["assets/reel/ur2-14.webp", 1881, 1262],
+  "projects/ur2/assets/carrying-the-stool.webp": ["assets/reel/ur2-15.webp", 1881, 1075],
+  "projects/ur2/assets/seated-on-rounded-stool.webp": ["assets/reel/ur2-16.webp", 1880, 1275],
+  "projects/ur2/assets/blue-stool-in-use.webp": ["assets/reel/ur2-17.webp", 1881, 1275],
+  "projects/ur2/assets/material-and-prototypes.webp": ["assets/reel/ur2-18.webp", 1875, 1629],
+  "projects/ur2/assets/brand-and-process-book.webp": ["assets/reel/ur2-19.webp", 1881, 1040],
+  "projects/ur2/assets/curved-brand-poster.webp": ["assets/reel/ur2-20.webp", 553, 540],
 };

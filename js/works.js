@@ -3,6 +3,7 @@
   const works = document.getElementById('works');
   const panel = document.getElementById('project-details');
   const story = panel.querySelector('.story');
+  const galleryUI = document.getElementById('reading-gallery-ui');
   const standalone = panel.querySelector('.standalone-project');
   const close = panel.querySelector('.dismiss');
   const singleColumn = matchMedia('(max-width: 700px)');
@@ -55,6 +56,59 @@
     tiles[rowEnd].after(panel);
   }
 
+  function updateGalleryControls() {
+    const gallery = story.querySelector('.reading-gallery');
+    if (!gallery) return;
+    story.querySelector('[data-gallery-step="-1"]').disabled = gallery.scrollLeft <= 1;
+    story.querySelector('[data-gallery-step="1"]').disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  }
+
+  function prepareGallery() {
+    const gallery = story.querySelector('.detail-gallery');
+    const figures = gallery?.querySelectorAll('.story-figure');
+    if (!figures?.length) return;
+
+    for (const group of gallery.querySelectorAll('.image-group')) {
+      const note = group.querySelector('.image-note');
+      if (note) group.querySelector('.story-figure')?.append(note);
+    }
+
+    const [controls, end] = galleryUI.content.cloneNode(true).children;
+    gallery.id = 'reading-gallery';
+    gallery.classList.add('reading-gallery');
+    gallery.setAttribute('role', 'region');
+    gallery.setAttribute('aria-label', 'Project images');
+    gallery.tabIndex = 0;
+    gallery.before(controls);
+    gallery.replaceChildren(...figures, end);
+
+    function scrollImages(direction) {
+      const gap = parseFloat(getComputedStyle(gallery).columnGap);
+      const step = figures[0].getBoundingClientRect().width + gap;
+      gallery.scrollBy({ left: direction * step, behavior: reduced.matches ? 'instant' : 'smooth' });
+    }
+
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('[data-gallery-step]');
+      if (button) scrollImages(Number(button.dataset.galleryStep));
+    });
+    gallery.addEventListener('keydown', event => {
+      if (event.target !== gallery) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollImages(event.key === 'ArrowRight' ? 1 : -1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        gallery.scrollTo({
+          left: event.key === 'End' ? gallery.scrollWidth : 0,
+          behavior: reduced.matches ? 'instant' : 'smooth'
+        });
+      }
+    });
+    gallery.addEventListener('scroll', updateGalleryControls, { passive: true });
+    updateGalleryControls();
+  }
+
   function showProject({ instant = false } = {}) {
     const next = cards.find(card => galleryFor(card) && location.hash === '#' + card.dataset.id);
     if (selected === next) return;
@@ -82,6 +136,7 @@
     positionPanel();
     const template = galleryFor(selected);
     story.replaceChildren(template.content.cloneNode(true));
+    prepareGallery();
     window.dispatchEvent(new Event('portfolio:layout'));
     close.focus({ preventScroll: true });
     const animate = !instant && !reduced.matches;
@@ -280,7 +335,10 @@
     }
   }
 
-  close.addEventListener('click', dismiss);
+  panel.addEventListener('click', event => {
+    if (event.target.closest('.dismiss')) dismiss();
+  });
+  window.addEventListener('resize', updateGalleryControls);
   document.addEventListener('keydown', event => {
     if (!event.defaultPrevented && event.key === 'Escape' && selected) dismiss();
   });
