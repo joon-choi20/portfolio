@@ -31,10 +31,8 @@ window.SIDE_PROJECTS = [
       { image: 'assets/sides/diablo/07.webp', alt: 'Low-angle view of the copper, pink and lilac finishes' },
       { image: 'assets/sides/diablo/08.webp', alt: 'Silver model with the Diablo wordmark on its side panel' },
       { image: 'assets/sides/diablo/09.webp', alt: 'Silver model with a yellow-to-pink light on its side panel' },
-      { image: 'assets/sides/diablo/10.webp', alt: 'Black model with its cap raised and a long cast shadow' },
       { image: 'assets/sides/diablo/11.webp', alt: 'Silver, copper and graphite models at three cap heights' },
-      { image: 'assets/sides/diablo/12.webp', alt: 'Low-angle view of the silver, copper and graphite models' },
-      { image: 'assets/sides/diablo/13.webp', alt: 'Alternate low-angle framing of the silver, copper and graphite models' }
+      { image: 'assets/sides/diablo/12.webp', alt: 'Low-angle view of the silver, copper and graphite models' }
     ]
   }
 ];
