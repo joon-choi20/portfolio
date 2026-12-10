@@ -119,7 +119,12 @@
       entries = Array.prototype.slice.call(document.querySelectorAll(gallerySelector));
       var inSide = clicked.closest('.side-item');
       var inWork = clicked.closest('.work-card');
-      if (inSide) entries = entries.filter(function (node) { return node.closest('.side-item'); });
+      if (inSide) {
+        var sideProject = inSide.closest('.side-project');
+        entries = entries.filter(function (node) {
+          return node.closest('.side-item') && node.closest('.side-project') === sideProject;
+        });
+      }
       else if (inWork) entries = entries.filter(function (node) { return node.closest('.work-card'); });
       else entries = entries.filter(function (node) { return node.closest('.detail-gallery'); });
       current = Math.max(0, entries.indexOf(clicked));

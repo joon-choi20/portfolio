@@ -96,6 +96,14 @@ img{display:block;max-width:100%;height:auto;border:0}
 .studies-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
 .studies-intro h1{font-size:clamp(34px,4.5vw,64px);font-weight:400;letter-spacing:-.05em;line-height:1.08}
 .studies-intro p{margin-top:10px;color:var(--muted);font-size:16px}
+.studies > .archive-grid:not([hidden]) + .side-projects{margin-block-start:clamp(36px,6vw,80px)}
+.side-projects > h2{padding-block-start:16px;border-block-start:1px solid var(--line);font-size:clamp(23px,2.4vw,34px);font-weight:400}
+.side-project{margin-block-start:20px}
+.side-project + .side-project{margin-block-start:40px}
+.side-project h3{margin:0;font-size:18px;font-weight:500}
+.side-project p{margin-block-start:4px;color:var(--muted);font-size:16px}
+.side-project .archive-grid{margin-block-start:16px}
+.side-project .side-image{aspect-ratio:1}
 .side-filters{display:flex;flex-wrap:wrap;gap:0 8px}
 .side-filters button{min-width:44px;min-height:44px;padding-inline:6px;color:var(--muted);font-size:var(--nav-size)}
 .side-filters button[aria-pressed=true],.side-filters button:hover{color:var(--fg);text-decoration:underline;text-underline-offset:5px}
