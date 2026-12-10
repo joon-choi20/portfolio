@@ -6,8 +6,8 @@
   --bg:#fff;--fg:#111;--muted:#6f6f6f;--line:#e6e6e6;--soft:#f4f4f4;
   --page-x:18px;--header-height:72px;--title-size:21px;--nav-size:17px;
   --outer-gutter:12px;--studio-ease:cubic-bezier(.22,.7,.18,1);
-  --index-share:17fr;--canvas-share:83fr;--feed-gap:22px;--work-title:18px;--meta-size:1.3125rem;
-  --detail-share:22fr;--viewer-share:78fr;--detail-title:28px;--detail-body:1.5rem;--detail-lh:1.6;
+  --index-share:17fr;--canvas-share:83fr;--feed-gap:22px;--work-title:18px;--meta-size:20px;
+  --detail-share:22fr;--viewer-share:78fr;--detail-title:28px;--detail-body:20px;--detail-lh:1.6;
   --detail-img-gap:12px;--story-chapter-gap:26px;--tile-gap:16px;--about-name:33px;--about-body:17px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -124,7 +124,7 @@ img{display:block;max-width:100%;height:auto;border:0}
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: clamp(14px, .98vw, 28px) clamp(20px, 7.15vw, 102px) 88px;
-  font-size: clamp(1.5rem, 1.74vw, 1.6875rem);
+  font-size: var(--detail-body);
   line-height: 1.45;
 }
 .cv-intro { padding-inline-end: clamp(24px, 6vw, 100px); }
@@ -410,8 +410,8 @@ img[role=button]{cursor:zoom-in}
   color: #fff;
   text-shadow: 0 1px 3px #000, 0 0 8px #0008;
 }
-.studio-caption h2 { font-size: var(--detail-body); }
-.studio-caption span { font-size: var(--meta-size); font-variant-numeric: tabular-nums; }
+.studio-caption h2 { font-size: 16px; }
+.studio-caption span { font-size: 14px; font-variant-numeric: tabular-nums; }
 .studio-wip .studio-thumb { background: #e6e6e6; }
 .studio-wip .studio-caption { color: #575757; opacity: 1; transform: none; text-shadow: none; }
 .studio-card:focus-visible .studio-caption { opacity: 1; transform: none; }
@@ -435,7 +435,7 @@ img[role=button]{cursor:zoom-in}
   border-top: 1px solid var(--line);
 }
 .reading-actions { display: flex; justify-content: flex-end; align-items: center; }
-.reading-actions button { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.5em; }
+.reading-actions button { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--detail-body); }
 .reading-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .reading-end { margin-block-start: 6px; }
 .story { margin-block-start: 24px; min-inline-size: 0; }
