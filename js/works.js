@@ -80,17 +80,7 @@
     selected.setAttribute('aria-expanded', 'true');
     standalone.href = selected.href;
     positionPanel();
-    const content = galleryFor(selected).content.cloneNode(true);
-    for (const figure of content.querySelectorAll('.image-row .story-figure')) {
-      const image = figure.querySelector('img[width][height]');
-      if (!image) continue;
-      // The square root gives different aspect ratios comparable display areas.
-      const widthWeight = Math.sqrt(Number(image.getAttribute('width')) / Number(image.getAttribute('height')));
-      if (Number.isFinite(widthWeight) && widthWeight > 0) {
-        figure.style.setProperty('--image-width-weight', widthWeight);
-      }
-    }
-    story.replaceChildren(content);
+    story.replaceChildren(galleryFor(selected).content.cloneNode(true));
     window.dispatchEvent(new Event('portfolio:layout'));
     close.focus({ preventScroll: true });
     const animate = !instant && !reduced.matches;
