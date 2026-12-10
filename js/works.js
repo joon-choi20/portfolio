@@ -279,7 +279,7 @@
     }
   }
 
-  close.addEventListener('click', dismiss);
+  panel.querySelectorAll('.dismiss').forEach(button => button.addEventListener('click', dismiss));
   document.addEventListener('keydown', event => {
     if (!event.defaultPrevented && event.key === 'Escape' && selected) dismiss();
   });
