@@ -3,7 +3,6 @@
   const works = document.getElementById('works');
   const panel = document.getElementById('project-details');
   const story = panel.querySelector('.story');
-  const standalone = panel.querySelector('.standalone-project');
   const close = panel.querySelector('.dismiss');
   const singleColumn = matchMedia('(max-width: 700px)');
   const desktopPointer = matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
@@ -78,7 +77,6 @@
     }
 
     selected.setAttribute('aria-expanded', 'true');
-    standalone.href = selected.href;
     positionPanel();
     story.replaceChildren(galleryFor(selected).content.cloneNode(true));
     window.dispatchEvent(new Event('portfolio:layout'));

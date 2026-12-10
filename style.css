@@ -427,12 +427,12 @@ img[role=button]{cursor:zoom-in}
 }
 .reading-content {
   display: grid;
-  padding: 20px 0 22px;
+  padding: 20px 0 190px;
   border-top: 1px solid var(--line);
 }
-.reading-actions { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
-.reading-actions a, .reading-actions button { display: inline-flex; align-items: center; min-height: 44px; }
-.reading-actions :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.reading-actions { display: flex; justify-content: flex-end; align-items: center; }
+.reading-actions button { display: inline-flex; align-items: center; min-height: 44px; }
+.reading-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .reading-end { margin-block-start: 6px; }
 .story { margin-block-start: 24px; min-inline-size: 0; }
 .story h1 { font-size: clamp(32px,3.4vw,48px); font-weight: 400; letter-spacing: -.045em; }
